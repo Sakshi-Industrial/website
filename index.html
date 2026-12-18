@@ -150,6 +150,43 @@
   .case .status i{background:var(--accent)}
   .intro .wrap{grid-template-columns:1.06fr 1fr}
   @media (max-width:980px){.intro .wrap{grid-template-columns:1fr}}
+
+  /* results band */
+  .results{background:linear-gradient(170deg,#081214 0%,#0C2226 100%);color:#e9edf2}
+  .results h2{color:#f7f8fa}
+  .results .lead{color:#A9C3C8}
+  .res-grid > *{min-width:0}
+  .res-grid{display:grid;grid-template-columns:1.75fr .6fr;gap:56px;margin-top:48px;align-items:start}
+  .trace{--trace:#F2A65A;--steady:#5F7A80;--held:#00C2A8}
+  .trace .plot{overflow-x:auto}
+  .trace svg{width:100%;min-width:560px;height:auto;display:block;overflow:visible}
+  .trace .grid line{stroke:#1E3F45;stroke-width:1}
+  .trace .axis{font-size:17px;fill:#7E979C}
+  .trace .steady{fill:none;stroke:var(--steady);stroke-width:2}
+  .trace .faulty{fill:none;stroke:var(--trace);stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400}
+  .trace.go .faulty{animation:draw 2.4s .2s ease-out forwards}
+  .trace .verdict{opacity:0}
+  .trace.go .verdict{animation:appear .5s 2.3s ease-out forwards}
+  .trace .verdict line{stroke:var(--held);stroke-width:1.5}
+  .trace .verdict circle{fill:#081214;stroke:var(--held);stroke-width:2.5}
+  .trace .verdict text{fill:var(--held);font-weight:650;font-size:19px}
+  .trace .verdict .small{fill:#e9edf2;font-weight:450;font-size:17px}
+  .trace .tripline{stroke:#A9C3C8;stroke-width:1;stroke-dasharray:3 4}
+  .trace .tripline-label{font-size:17px;fill:#A9C3C8}
+  .trace .current{display:none}
+  .trace .legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#A9C3C8;margin-top:14px}
+  .trace .legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:8px;background:var(--steady)}
+  .trace .legend .k-fault::before{background:var(--trace)}
+  .trace figcaption{font-size:14px;color:#7E979C;margin-top:12px;max-width:70ch}
+  @media (prefers-reduced-motion:reduce){.trace .faulty{stroke-dashoffset:0;animation:none!important}.trace .verdict{opacity:1;animation:none!important}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes appear{to{opacity:1}}
+  .res-figs{list-style:none;display:grid;gap:22px}
+  .res-figs li{border-top:1px solid #1E3F45;padding-top:16px}
+  .res-figs b{display:block;font-size:30px;line-height:1.1;font-weight:700;color:#00C2A8;letter-spacing:-.01em}
+  .res-figs span{color:#C3D3D6;font-size:15.5px}
+  .res-fine{color:#7E979C;font-size:14px;margin-top:36px;max-width:90ch}
+  @media (max-width:980px){.res-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -160,6 +197,7 @@
     <nav class="menu" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#suite">The suite</a>
+      <a href="#results">Results</a>
       <a href="#partners">Integration</a>
       <a href="#about">About</a>
     </nav>
@@ -266,6 +304,50 @@
 
 
 
+<section class="results" id="results">
+  <div class="wrap">
+    <h2>Proven on a real plant's own records.</h2>
+    <p class="lead">Sakshi was run on sixteen months of a green hydrogen electrolyser's data and scored against the plant's own outage log. Most of its trips turned out to be sensors misreporting, not equipment failing.</p>
+    <div class="res-grid">
+      <figure class="trace" aria-labelledby="trace-caption">
+    <div class="plot"><svg viewBox="-62 -10 1102 345" role="img" aria-label="Hydrogen sensor readings around a trip. One sensor jumps from 0 to 9 percent within ten seconds while two others stay near zero; Sakshi marks the reading as held.">
+      <g class="grid">
+        <line x1="0" x2="1000" y1="280.0" y2="280.0"/>
+        <line x1="0" x2="1000" y1="161.8" y2="161.8"/>
+        <line x1="0" x2="1000" y1="43.6" y2="43.6"/>
+      </g>
+      <text class="axis" x="-8" y="284.0" text-anchor="end">0%</text>
+      <text class="axis" x="-8" y="165.8" text-anchor="end">10%</text>
+      <text class="axis" x="-8" y="47.6" text-anchor="end">20%</text>
+      <path class="steady" d="M10.0,276.5 L26.7,276.5 L43.3,276.5 L60.0,276.5 L76.7,276.5 L93.3,276.5 L110.0,276.5 L126.7,276.5 L143.3,276.5 L160.0,276.5 L176.7,276.5 L193.3,276.5 L210.0,276.5 L226.7,276.5 L243.3,276.5 L260.0,276.5 L276.7,276.5 L293.3,276.5 L310.0,276.5 L326.7,276.5 L343.3,276.5 L360.0,276.5 L376.7,276.5 L393.3,276.5 L410.0,276.5 L426.7,276.5 L443.3,276.5 L460.0,276.5 L476.7,276.5 L493.3,276.5 L510.0,276.5 L526.7,276.5 L543.3,276.5 L560.0,276.5 L576.7,276.5 L593.3,276.5 L610.0,276.5 L626.7,276.5 L643.3,276.5 L660.0,276.5 L676.7,276.5 L693.3,276.5 L710.0,276.5 L726.7,276.5 L743.3,276.5 L760.0,276.5 L776.7,276.5 L793.3,276.5 L810.0,276.5 L826.7,276.5 L843.3,276.5 L860.0,276.5 L876.7,276.5 L893.3,276.5 L910.0,276.5 L926.7,276.5 L943.3,276.5 L960.0,276.5 L976.7,276.5 L993.3,276.5"/>
+      <path class="steady" d="M10.0,280.0 L26.7,280.0 L43.3,280.0 L60.0,280.0 L76.7,280.0 L93.3,280.0 L110.0,280.0 L126.7,280.0 L143.3,280.0 L160.0,280.0 L176.7,280.0 L193.3,280.0 L210.0,280.0 L226.7,280.0 L243.3,280.0 L260.0,280.0 L276.7,280.0 L293.3,280.0 L310.0,280.0 L326.7,280.0 L343.3,280.0 L360.0,280.0 L376.7,280.0 L393.3,280.0 L410.0,280.0 L426.7,280.0 L443.3,280.0 L460.0,280.0 L476.7,280.0 L493.3,280.0 L510.0,280.0 L526.7,280.0 L543.3,280.0 L560.0,280.0 L576.7,280.0 L593.3,280.0 L610.0,280.0 L626.7,280.0 L643.3,280.0 L660.0,280.0 L676.7,280.0 L693.3,280.0 L710.0,280.0 L726.7,280.0 L743.3,280.0 L760.0,280.0 L776.7,280.0 L793.3,280.0 L810.0,280.0 L826.7,280.0 L843.3,280.0 L860.0,280.0 L876.7,280.0 L893.3,280.0 L910.0,280.0 L926.7,280.0 L943.3,280.0 L960.0,280.0 L976.7,280.0 L993.3,280.0"/>
+      <path class="faulty" d="M10.0,280.0 L26.7,280.0 L43.3,280.0 L60.0,280.0 L76.7,280.0 L93.3,280.0 L110.0,280.0 L126.7,280.0 L143.3,280.0 L160.0,280.0 L176.7,280.0 L193.3,280.0 L210.0,280.0 L226.7,280.0 L243.3,280.0 L260.0,280.0 L276.7,280.0 L293.3,280.0 L310.0,280.0 L326.7,280.0 L343.3,280.0 L360.0,280.0 L376.7,280.0 L393.3,280.0 L410.0,280.0 L426.7,280.0 L443.3,280.0 L460.0,266.8 L476.7,173.4 L493.3,120.1 L510.0,83.5 L526.7,59.8 L543.3,47.0 L560.0,74.1 L576.7,127.4 L593.3,139.6 L610.0,90.1 L626.7,119.4 L643.3,110.8 L660.0,92.3 L676.7,124.7 L693.3,193.4 L710.0,209.8 L726.7,221.2 L743.3,222.1 L760.0,222.1 L776.7,222.1 L793.3,220.2 L810.0,216.3 L826.7,218.5 L843.3,216.0 L860.0,213.6 L876.7,176.9 L893.3,203.8 L910.0,210.3 L926.7,210.3 L943.3,210.3 L960.0,210.3 L976.7,257.4 L993.3,280.0"/>
+      <line class="tripline" x1="600.0" x2="600.0" y1="0" y2="280"/>
+      <text class="tripline-label" x="608.0" y="14">Plant trips</text>
+      <text class="axis" x="0" y="310">6 min before</text>
+      <text class="axis" x="600.0" y="310" text-anchor="middle">18:08</text>
+      <text class="axis" x="1000" y="310" text-anchor="end">4 min after</text>
+      <g class="verdict">
+        <line x1="470.0" x2="330" y1="168" y2="128"/>
+        <circle cx="477.0" cy="173.4" r="7"/>
+        <text x="30" y="108" text-anchor="start">Held by Sakshi</text>
+        <text class="small" x="30" y="134" text-anchor="start">Jumped 8 points in 10 seconds.</text>
+        <text class="small" x="30" y="156" text-anchor="start">The other sensors read 0.3% and 0.0%.</text>
+      </g>
+    </svg></div>
+    <div class="legend"><span class="k-fault">Hydrogen sensor 2</span><span>The other hydrogen sensors</span></div>
+    <figcaption id="trace-caption">9 February 2026, a green hydrogen electrolyser starting up. As current rises, one hydrogen sensor leaps from zero to 19.7% while the sensors beside it stay near zero, and the plant trips. Sakshi holds the reading the moment it jumps. The plant's own log later records the trip as a sensor fault.</figcaption>
+  </figure>
+      <ul class="res-figs">
+        <li><b>96%</b><span>of faulty hydrogen-sensor trips flagged within 15 minutes, with no healthy readings doubted</span></li>
+        <li><b>8 to 71 days</b><span>of warning before each of five stack replacements</span></li>
+        <li><b>₹6.8 to 34 lakh</b><span>a year in avoidable trips: about 68 needless trips a year, once verdicts feed the trip logic</span></li>
+      </ul>
+    </div>
+    <p class="res-fine">Measured against the plant's own data and outage log, counting trips as logged; healthy readings were checked on a sample of 10,000. The trip count is measured; the cost per trip, ₹10,000 to ₹50,000, is illustrative. The stack warning level was set using those five stacks. Plant not named.</p>
+  </div>
+</section>
+
 <section class="partners" id="partners">
   <div class="wrap">
     <h2>Build it into your products.</h2>
@@ -343,5 +425,10 @@
   </div>
 </footer>
 
+<script>
+(function(){var f=document.querySelector('.trace');if(!f)return;
+if(!('IntersectionObserver' in window)){f.classList.add('go');return;}
+var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('go');o.disconnect();}},{threshold:.35});o.observe(f);})();
+</script>
 </body>
 </html>
